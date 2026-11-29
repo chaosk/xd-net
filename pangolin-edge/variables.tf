@@ -155,7 +155,7 @@ variable "gerbil_image_tag" {
 variable "traefik_image_tag" {
   type        = string
   description = "Traefik image tag."
-  default     = "v3.7.19"
+  default     = "v3.7.20"
 }
 
 variable "traefik_badger_version" {
