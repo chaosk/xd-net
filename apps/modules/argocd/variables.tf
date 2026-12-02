@@ -6,8 +6,8 @@ variable "namespace" {
 
 variable "chart_version" {
   type        = string
-  description = "argo-helm chart version (argo-cd). 10.20.0 ships Argo CD v3.6.3."
-  default     = "10.20.0"
+  description = "argo-helm chart version (argo-cd). 10.20.4 ships Argo CD v3.6.4."
+  default     = "10.20.4"
 }
 
 variable "external_url" {
