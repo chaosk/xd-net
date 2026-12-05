@@ -758,7 +758,7 @@ variable "pangolin_newtsite_newt_image" {
 variable "pangolin_newtsite_newt_tag" {
   type        = string
   description = "newt container image tag."
-  default     = "1.20.1"
+  default     = "1.21.0"
 }
 
 variable "spegel_enabled" {
