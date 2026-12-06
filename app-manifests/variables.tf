@@ -6,7 +6,7 @@ variable "kubeconfig_path" {
 
 variable "gateway_api_release" {
   type        = string
-  description = "Gateway API release tag (standard channel). Must match Envoy Gateway compatibility matrix (v1.9.x → v1.6.3)."
+  description = "Gateway API release tag (standard channel). Must match Envoy Gateway compatibility matrix (v1.10.x → v1.6.3)."
   default     = "v1.6.3"
 }
 
@@ -43,5 +43,5 @@ variable "argocd_release" {
 variable "envoy_gateway_release" {
   type        = string
   description = "Envoy Gateway Helm chart version for gateway-crds-helm (Envoy Gateway CRDs only, not Gateway API). Must match apps/envoy_gateway_version."
-  default     = "v1.9.4"
+  default     = "v1.10.0"
 }
