@@ -782,7 +782,7 @@ variable "spegel_chart_repository" {
 variable "spegel_chart_version" {
   type        = string
   description = "Spegel Helm chart version."
-  default     = "0.8.2"
+  default     = "0.8.3"
 }
 
 variable "spegel_extra_values" {
