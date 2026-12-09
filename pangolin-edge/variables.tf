@@ -143,7 +143,7 @@ variable "generate_deploy_bundle" {
 variable "pangolin_image_tag" {
   type        = string
   description = "fosrl/pangolin image tag. Use ee-<version> (not ee-latest) so deploys stay reproducible."
-  default     = "ee-1.27.2"
+  default     = "ee-1.28.2"
 }
 
 variable "gerbil_image_tag" {
@@ -155,7 +155,7 @@ variable "gerbil_image_tag" {
 variable "traefik_image_tag" {
   type        = string
   description = "Traefik image tag."
-  default     = "v3.7.20"
+  default     = "v3.7.21"
 }
 
 variable "traefik_badger_version" {
@@ -173,13 +173,13 @@ variable "enable_crowdsec" {
 variable "crowdsec_image_tag" {
   type        = string
   description = "CrowdSec Docker image tag."
-  default     = "v1.8.2-debian"
+  default     = "v1.8.3-debian"
 }
 
 variable "traefik_crowdsec_bouncer_version" {
   type        = string
   description = "Traefik CrowdSec bouncer plugin version (github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin)."
-  default     = "v1.8.2"
+  default     = "v1.8.3"
 }
 
 variable "install_pangolin_via_ssh" {
