@@ -44,6 +44,17 @@ resource "proxmox_vm_qemu" "nodes" {
   start_at_node_boot = true
   os_type            = "l26"
 
+  # Set to what Proxmox reports. Telmate/proxmox stores vm_state, startup_shutdown and
+  # disk format on refresh but does not default them, so leaving them unset makes every
+  # plan try to clear them. vm_state is deprecated in favor of power_state, but the
+  # provider still records vm_state, so power_state alone brings the diff back.
+  vm_state = "running"
+  startup_shutdown {
+    order            = -1
+    shutdown_timeout = -1
+    startup_delay    = -1
+  }
+
   # Organization
   tags        = "talos"
   description = "Talos K8s ${each.value.gpu ? "GPU " : ""}node - ${var.cluster_name}"
@@ -104,6 +115,7 @@ resource "proxmox_vm_qemu" "nodes" {
     storage = lookup(var.vm_scsi0_storage, each.key, var.vm_storage)
     size    = "${local.node_disk_gb[each.key]}G"
     cache   = var.vm_disk_cache
+    format  = "raw"
   }
 
   # Extra data disk on workers only (nvme_pool → Talos UserVolumeConfig / local-path)
@@ -115,6 +127,7 @@ resource "proxmox_vm_qemu" "nodes" {
       storage = var.vm_data_storage
       size    = "${var.vm_worker_data_disk_gb}G"
       cache   = var.vm_disk_cache
+      format  = "raw"
     }
   }
 
