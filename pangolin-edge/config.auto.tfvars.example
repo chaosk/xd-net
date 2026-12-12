@@ -29,7 +29,7 @@ letsencrypt_email       = "you@example.com"
 
 # Image pins (defaults in variables.tf). Do not use ee-latest / latest.
 # pangolin_image_tag = "ee-1.28.3"
-# gerbil_image_tag   = "1.6.0"
+# gerbil_image_tag   = "1.6.1"
 
 # install_pangolin_via_ssh = true
 # Defaults: A1.Flex 4 OCPU / 24 GB RAM (full Always Free A1 pool for a single VM)

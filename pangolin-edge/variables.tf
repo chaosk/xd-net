@@ -149,13 +149,13 @@ variable "pangolin_image_tag" {
 variable "gerbil_image_tag" {
   type        = string
   description = "fosrl/gerbil image tag. Pin a release (not latest)."
-  default     = "1.6.0"
+  default     = "1.6.1"
 }
 
 variable "traefik_image_tag" {
   type        = string
   description = "Traefik image tag."
-  default     = "v3.7.21"
+  default     = "v3.7.22"
 }
 
 variable "traefik_badger_version" {
