@@ -9,4 +9,4 @@
 # cert_manager_release  = "v1.21.3"   # match apps/ cert_manager_chart_version
 # prometheus_operator_release = "v0.95.2"   # ServiceMonitor CRDs for monitoring/ GitOps apps
 # argocd_release        = "v3.6.6"   # match apps/argocd_chart_version (argo-helm 10.20.9)
-# envoy_gateway_release = "v1.10.0"   # match apps/envoy_gateway_version
+# envoy_gateway_release = "v1.10.1"   # match apps/envoy_gateway_version
