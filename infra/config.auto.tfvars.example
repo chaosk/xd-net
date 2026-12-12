@@ -33,8 +33,8 @@ pm_node     = "pve"
 # cluster_endpoint = "https://k8s.net.ecksd.ee:6443"
 
 # Talos pins (normally leave defaults from `infra/variables.tf`)
-# talos_version                = "v1.14.5"  # installer image + ISO
-# talos_machine_config_version = "v1.14.5"  # gen-config contract; patches use the 1.14 config documents
+# talos_version                = "v1.14.8"  # installer image + ISO
+# talos_machine_config_version = "v1.14.8"  # gen-config contract; patches use the 1.14 config documents
 # kubernetes_version           = "1.36.8"
 # talos_iso_url  = "https://factory.talos.dev/image/<schematic>/<version>/metal-amd64-secureboot.iso"
 # talos_iso_name = "talos-<version>-metal-amd64-secureboot.iso"

@@ -233,13 +233,13 @@ variable "domain_suffix" {
 
 variable "talos_version" {
   type        = string
-  default     = "v1.14.5"
+  default     = "v1.14.8"
   description = "Installed Talos version (Factory installer image and ISO). Not the machine-config contract — see talos_machine_config_version."
 }
 
 variable "talos_machine_config_version" {
   type        = string
-  default     = "v1.14.5"
+  default     = "v1.14.8"
   description = "Talos version contract for data.talos_machine_configuration. Keep in sync with talos_version. The v1.14 contract emits split config documents (UnattendedInstallConfig, KubeNodeConfig, KubeProxyConfig, ...), so patches must use those documents rather than the matching v1alpha1 fields."
 }
 
@@ -251,13 +251,13 @@ variable "kubernetes_version" {
 
 variable "talos_iso_url" {
   type        = string
-  default     = "https://factory.talos.dev/image/79d80db11c7f0e8bc14aaf940e3b5dbde519e5c9e746b5d0751dd0487a2d5167/v1.14.5/metal-amd64-secureboot.iso"
+  default     = "https://factory.talos.dev/image/79d80db11c7f0e8bc14aaf940e3b5dbde519e5c9e746b5d0751dd0487a2d5167/v1.14.8/metal-amd64-secureboot.iso"
   description = "Talos ISO download URL"
 }
 
 variable "talos_iso_name" {
   type        = string
-  default     = "talos-1.14.5-metal-amd64-secureboot.iso"
+  default     = "talos-1.14.8-metal-amd64-secureboot.iso"
   description = "Talos ISO filename"
 }
 
