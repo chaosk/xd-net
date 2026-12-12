@@ -654,7 +654,7 @@ variable "cnpg_operator_namespace" {
 variable "cnpg_operator_chart_version" {
   type        = string
   description = "Helm chart version for cnpg/cloudnative-pg (https://cloudnative-pg.github.io/charts)"
-  default     = "0.29.2"
+  default     = "0.30.0"
 }
 
 variable "cnpg_operator_extra_values" {
