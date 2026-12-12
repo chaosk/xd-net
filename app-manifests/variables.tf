@@ -37,7 +37,7 @@ variable "prometheus_operator_release" {
 variable "argocd_release" {
   type        = string
   description = "Argo CD release tag; CRDs are taken from manifests/install.yaml for this tag."
-  default     = "v3.6.4"
+  default     = "v3.6.6"
 }
 
 variable "envoy_gateway_release" {

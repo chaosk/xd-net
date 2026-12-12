@@ -85,8 +85,8 @@ variable "git_path_secrets" {
 
 variable "argocd_chart_version" {
   type        = string
-  description = "argo-helm chart version (argo-cd). 10.20.4 ships Argo CD v3.6.4; keep app-manifests argocd_release in sync."
-  default     = "10.20.4"
+  description = "argo-helm chart version (argo-cd). 10.20.9 ships Argo CD v3.6.6; keep app-manifests argocd_release in sync."
+  default     = "10.20.9"
 }
 
 variable "argocd_host" {
