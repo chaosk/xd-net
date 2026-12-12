@@ -188,6 +188,7 @@ resource "local_file" "cp_cfg" {
     talos_version   = var.talos_version
     install_disk    = "/dev/sda"
     enable_i915     = each.value.gpu
+    controlplane    = true
   })
 }
 
@@ -209,6 +210,7 @@ resource "local_file" "worker_cfg" {
     talos_version   = var.talos_version
     install_disk    = "/dev/sda"
     enable_i915     = each.value.gpu
+    controlplane    = false
   })
 }
 

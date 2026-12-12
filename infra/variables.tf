@@ -239,8 +239,8 @@ variable "talos_version" {
 
 variable "talos_machine_config_version" {
   type        = string
-  default     = "v1.13.9"
-  description = "Talos version contract for data.talos_machine_configuration. Stays on v1.13.9 while the patches set machine.install, machine.kubelet and cluster.network/proxy in the v1alpha1 document: a v1.14 contract emits UnattendedInstallConfig, KubeletConfig, KubeNetworkConfig and KubeProxyConfig documents, and Talos rejects configs that set both. Talos 1.14 nodes accept the v1.13 format."
+  default     = "v1.14.5"
+  description = "Talos version contract for data.talos_machine_configuration. Keep in sync with talos_version. The v1.14 contract emits split config documents (UnattendedInstallConfig, KubeNodeConfig, KubeProxyConfig, ...), so patches must use those documents rather than the matching v1alpha1 fields."
 }
 
 variable "kubernetes_version" {

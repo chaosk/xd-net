@@ -1,8 +1,4 @@
 machine:
-  install:
-    image: "factory.talos.dev/metal-installer-secureboot/79d80db11c7f0e8bc14aaf940e3b5dbde519e5c9e746b5d0751dd0487a2d5167:${talos_version}"
-    disk: "${ install_disk }"
-    wipe: true
   network:
     interfaces:
       - interface: eth0
@@ -23,9 +19,36 @@ machine:
           - enable_guc=3
           - force_probe=*
 %{ endif ~}
-cluster:
-  network:
-    cni:
-      name: none
-  proxy:
-    disabled: true
+---
+# Talos 1.14 config documents (machine-config contract v1.14). These replace
+# machine.install, cluster.network.cni and cluster.proxy in the v1alpha1 document.
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+installer:
+  image: "factory.talos.dev/metal-installer-secureboot/79d80db11c7f0e8bc14aaf940e3b5dbde519e5c9e746b5d0751dd0487a2d5167:${talos_version}"
+provisioning:
+  diskSelector:
+    match: disk.dev_path == "${install_disk}"
+  wipe: true
+---
+# Keep workload isolation off. With it on, containerd, the kubelet and all pods run
+# in a sandbox PID/mount namespace and cannot see the host iscsid from the
+# iscsi-tools extension. The Synology CSI node plugin (zebernst/synology-csi)
+# runs iscsiadm by nsenter-ing the iscsid it finds with pgrep, so every iSCSI
+# mount fails. Tested on xd-w-3 on 2026-12-12: pgrep found nothing and
+# MountDevice failed until isolation was removed.
+apiVersion: v1alpha1
+kind: SecurityProfileConfig
+workloadIsolation: false
+%{ if controlplane ~}
+---
+# Cilium replaces kube-proxy.
+apiVersion: v1alpha1
+kind: KubeProxyConfig
+enabled: false
+---
+# No Talos-managed CNI: Cilium is installed from the apps root.
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
+%{ endif ~}
