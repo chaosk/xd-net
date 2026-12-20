@@ -195,6 +195,11 @@ variable "argocd_github_deployments" {
       image           = "ghcr.io/chaosk/marian"
       environment_url = "https://marian.ecksd.ee"
     }
+    lots = {
+      repo_url        = "https://github.com/chaosk/lots"
+      image           = "ghcr.io/chaosk/lots"
+      environment_url = "https://lots.ecksd.ee"
+    }
   }
 }
 
