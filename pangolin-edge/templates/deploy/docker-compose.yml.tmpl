@@ -33,6 +33,12 @@ services:
       - "21820:21820/udp"
       - "443:443"
       - "80:80"
+%{ for port in raw_tcp_ports ~}
+      - "${port}:${port}"
+%{ endfor ~}
+%{ for port in raw_udp_ports ~}
+      - "${port}:${port}/udp"
+%{ endfor ~}
 
   traefik:
     image: docker.io/traefik:${traefik_image_tag}

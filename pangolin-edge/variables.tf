@@ -231,6 +231,18 @@ variable "lan_gateway_ip" {
   default     = "192.168.4.201"
 }
 
+variable "raw_tcp_ports" {
+  type        = list(number)
+  description = "Public TCP ports for Pangolin raw resources (Traefik entry point tcp-<port>, Gerbil port, OCI and UFW rules). 7881: LOTS LiveKit ICE-TCP."
+  default     = [7881]
+}
+
+variable "raw_udp_ports" {
+  type        = list(number)
+  description = "Public UDP ports for Pangolin raw resources (Traefik entry point udp-<port>, Gerbil port, OCI and UFW rules). 7882: LOTS LiveKit media."
+  default     = [7882]
+}
+
 variable "remote_install_dir" {
   type        = string
   description = "Directory on the VM for the Pangolin compose stack."

@@ -83,6 +83,12 @@ sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp
 sudo ufw allow 51820/udp
 sudo ufw allow 21820/udp
+%{ for port in raw_tcp_ports ~}
+sudo ufw allow ${port}/tcp
+%{ endfor ~}
+%{ for port in raw_udp_ports ~}
+sudo ufw allow ${port}/udp
+%{ endfor ~}
 sudo ufw --force enable
 
 # Pangolin prints a setup token only on a fresh install (before the first admin exists).

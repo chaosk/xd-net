@@ -66,6 +66,19 @@ entryPoints:
       encodedCharacters:
         allowEncodedSlash: true
         allowEncodedQuestionMark: true
+%{ for port in raw_tcp_ports ~}
+  # Pangolin raw TCP resources use the entry point named tcp-<port>.
+  tcp-${port}:
+    address: ":${port}/tcp"
+%{ endfor ~}
+%{ for port in raw_udp_ports ~}
+  # Pangolin raw UDP resources use the entry point named udp-<port>. Traefik drops a UDP
+  # session after 3 s of silence by default, which is too short for WebRTC media.
+  udp-${port}:
+    address: ":${port}/udp"
+    udp:
+      timeout: 60s
+%{ endfor ~}
 
 serversTransport:
   insecureSkipVerify: true

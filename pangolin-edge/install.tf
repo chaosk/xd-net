@@ -6,6 +6,8 @@ locals {
     ssh_user         = var.ssh_user
     enable_crowdsec  = var.enable_crowdsec
     ufw_ssh_allow    = local.ufw_ssh_allow
+    raw_tcp_ports    = var.raw_tcp_ports
+    raw_udp_ports    = var.raw_udp_ports
     logrotate_config = var.enable_crowdsec ? templatefile("${path.module}/templates/logrotate-pangolin-traefik.tmpl", { install_dir = var.remote_install_dir }) : ""
   })
 }
