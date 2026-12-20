@@ -225,6 +225,12 @@ variable "vercel_wildcard_dns" {
   default     = true
 }
 
+variable "lan_gateway_ip" {
+  type        = string
+  description = "Homelab shared Gateway LB IP (xd-net gateway-lb-pool). net and *.net point here so internal app hostnames resolve to the LAN Gateway, not the Pangolin edge wildcard. Empty to skip."
+  default     = "192.168.4.201"
+}
+
 variable "remote_install_dir" {
   type        = string
   description = "Directory on the VM for the Pangolin compose stack."

@@ -49,3 +49,18 @@ resource "vercel_dns_record" "pangolin_integration_api" {
 
   depends_on = [oci_core_public_ip.pangolin]
 }
+
+# Internal apps (*.net.ecksd.ee) live behind the LAN Gateway. Without these, *.net names fall
+# through to the edge wildcard above whenever the router has no local entry for them.
+resource "vercel_dns_record" "lan_gateway" {
+  for_each = var.manage_vercel_dns && var.lan_gateway_ip != "" ? toset(["net", "*.net"]) : toset([])
+
+  domain  = var.pangolin_base_domain
+  name    = each.key
+  type    = "A"
+  ttl     = var.vercel_dns_ttl
+  value   = var.lan_gateway_ip
+  comment = "pangolin-edge Terraform: LAN Gateway for internal apps"
+
+  team_id = var.vercel_team_id
+}
