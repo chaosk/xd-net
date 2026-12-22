@@ -85,8 +85,8 @@ variable "git_path_secrets" {
 
 variable "argocd_chart_version" {
   type        = string
-  description = "argo-helm chart version (argo-cd). 10.20.9 ships Argo CD v3.6.6; keep app-manifests argocd_release in sync."
-  default     = "10.20.9"
+  description = "argo-helm chart version (argo-cd). 10.20.13 ships Argo CD v3.6.7; keep app-manifests argocd_release in sync."
+  default     = "10.20.13"
 }
 
 variable "argocd_host" {
@@ -371,7 +371,7 @@ variable "gateway_tls_dns_names" {
 variable "cilium_version" {
   type        = string
   description = "Cilium Helm chart / agent version (littlejo/cilium provider)."
-  default     = "1.20.5"
+  default     = "1.20.6"
 }
 
 variable "cilium_l2_loadbalancer_ip_pool" {
@@ -494,7 +494,7 @@ variable "acme_cluster_issuer_name" {
 variable "cert_manager_chart_version" {
   type        = string
   description = "jetstack/cert-manager Helm chart version. Keep app-manifests cert_manager_release in sync."
-  default     = "v1.21.3"
+  default     = "v1.21.4"
 }
 
 variable "acme_server" {
@@ -572,7 +572,7 @@ variable "synology_password" {
 variable "local_path_chart_version" {
   type        = string
   description = "Helm chart version for oci://ghcr.io/rancher/local-path-provisioner/charts/local-path-provisioner"
-  default     = "0.0.38"
+  default     = "0.0.39"
 }
 
 variable "local_path_storage_class_name" {

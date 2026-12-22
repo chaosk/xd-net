@@ -25,19 +25,19 @@ variable "install_gateway_api_experimental_crds" {
 variable "cert_manager_release" {
   type        = string
   description = "cert-manager release tag (must match apps/ cert_manager_chart_version)."
-  default     = "v1.21.3"
+  default     = "v1.21.4"
 }
 
 variable "prometheus_operator_release" {
   type        = string
   description = "Prometheus Operator release tag for stripped-down CRDs (ServiceMonitor, PodMonitor, etc.)."
-  default     = "v0.95.2"
+  default     = "v0.96.0"
 }
 
 variable "argocd_release" {
   type        = string
   description = "Argo CD release tag; CRDs are taken from manifests/install.yaml for this tag."
-  default     = "v3.6.6"
+  default     = "v3.6.7"
 }
 
 variable "envoy_gateway_release" {
