@@ -494,7 +494,7 @@ variable "acme_cluster_issuer_name" {
 variable "cert_manager_chart_version" {
   type        = string
   description = "jetstack/cert-manager Helm chart version. Keep app-manifests cert_manager_release in sync."
-  default     = "v1.21.4"
+  default     = "v1.22.0"
 }
 
 variable "acme_server" {
